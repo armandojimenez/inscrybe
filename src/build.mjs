@@ -1,5 +1,6 @@
 // The landing page (plan 17.6): English at the root, Spanish at /es/, from strings/<locale>.mjs and page.mjs, into the
-// landing's own repository, this one (~/development/landings/inscrybe_landing, served at https://armandojimenez.dev/inscrybe/;
+// landing's own repository, this one (~/development/landings/inscrybe_landing, served at https://inscrybe.me/ since 2026-12 (R179, R183; before, https://armandojimenez.dev/inscrybe/, which the root site
+// redirects here);
 // the generator in src/ since Android's 16.4, moved from the iOS repo's store-release/landing).
 // The pictures are assets.py's (assets/manifest.json); the styles and the hero's light are site/'s; behavior.js is the
 // landing skill's (contact copy, snackbar, the header's scrolled state).
@@ -17,7 +18,7 @@ import es from './strings/es.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.resolve(HERE, '..');
 const SKILL = path.join(os.homedir(), '.claude/skills/app-landing-page');
-const ORIGIN = 'https://armandojimenez.dev/inscrybe/';
+const ORIGIN = 'https://inscrybe.me/';
 // The stores' ids and the contact address (app.json: the apps' ledgers' and dossiers' own values)
 const APP = JSON.parse(fs.readFileSync(path.join(HERE, 'app.json'), 'utf8'));
 // "Coming soon" until Inscrybe is on sale: the build asks the App Store (its public lookup) whether the app is out. Not yet:

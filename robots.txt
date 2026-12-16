@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://armandojimenez.dev/inscrybe/sitemap.xml
+Sitemap: https://inscrybe.me/sitemap.xml

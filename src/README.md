@@ -1,6 +1,7 @@
 # The landing page (plan 17.6)
 
-Inscrybe's page and its support page in one: <https://armandojimenez.dev/inscrybe/> (English) and `/es/` (Spanish),
+Inscrybe's page and its support page in one: <https://inscrybe.me/> (English) and `/es/` (Spanish); until 2026-12 at <https://armandojimenez.dev/inscrybe/>, which the root site
+redirects here (R179, R183),
 served by GitHub Pages from `armandojimenez/inscrybe` (local: `~/development/landings/inscrybe_landing`), its generator in
 `src/` (moved from the iOS repo's `store-release/landing` at Android's 16.4, 2026-11-20, as the owner's other landings
 keep theirs; `src/app.json` holds the stores' ids and the contact address). The support
