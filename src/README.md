@@ -57,3 +57,10 @@ git commit -am "The Google Play badge links to Inscrybe" && git push
 ```
 
 Then check both pages live.
+
+## Search engines
+
+Google: Search Console, Domain property `inscrybe.me` on the owner's developer Google account (verified by a TXT record in
+Cloudflare; keep it), the sitemap submitted there. Bing and the other IndexNow engines: the key file `190447100cd9288ee3c58d67bf64d45c.txt`
+at the root; after a change, tell them with
+`curl "https://api.indexnow.org/indexnow?url=https://inscrybe.me/&key=190447100cd9288ee3c58d67bf64d45c"` (and `/es/`).
