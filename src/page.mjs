@@ -178,14 +178,15 @@ export function page(s, ctx) {
   <meta property="og:url" content="${canonical}">
   <meta property="og:locale" content="${s.ogLocale}">
   <meta property="og:locale:alternate" content="${s.locale === 'es' ? 'en_US' : 'es_MX'}">
-  <meta property="og:image" content="${ctx.origin}assets/og-${s.locale}.png">
+  <meta property="og:image" content="${ctx.origin}assets/og-${s.locale}.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${esc(s.meta.ogImageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(s.meta.ogTitle)}">
   <meta name="twitter:description" content="${esc(s.meta.description)}">
-  <meta name="twitter:image" content="${ctx.origin}assets/og-${s.locale}.png">
+  <meta name="twitter:image" content="${ctx.origin}assets/og-${s.locale}.jpg">
   <link rel="icon" href="${ctx.root}assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="${ctx.root}assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="${ctx.root}assets/screens/${s.locale}/player-${ctx.screens.player.widths[0]}.webp" imagesrcset="${ctx.screens.player.widths.map((w) => `${ctx.root}assets/screens/${s.locale}/player-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width: 960px) 340px, 64vw" fetchpriority="high">

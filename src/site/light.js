@@ -482,7 +482,7 @@
       ctx.fillStyle = lg;
       ctx.beginPath(); ctx.roundRect(bar.x - S.barW / 2, bar.y - h / 2, S.barW, h, S.barW / 2); ctx.fill();
     }
-    if (still) { ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return; }
+    if (still) { ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; lightUp(); return; }
 
     // Three times a loop the glass lights, and a comet of light leaves along the line
     var gl = glassLight(t);
@@ -515,10 +515,18 @@
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
+    lightUp();
+  }
+
+  // The first frame is drawn while the canvas is still clear; the next one starts its fade (style.css › .is-lit)
+  function lightUp() {
+    if (lit) return;
+    lit = true;
+    requestAnimationFrame(function () { canvas.classList.add('is-lit'); });
   }
 
   // ── Running ────────────────────────────────────────────────────────────────────────────────────────
-  var visible = true, raf = 0, last = 0, start = performance.now();
+  var visible = true, raf = 0, last = 0, start = performance.now(), lit = false;
   var interval = 1000 / 30;
 
   function tick(now) {

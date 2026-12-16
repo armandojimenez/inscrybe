@@ -76,7 +76,8 @@ def main():
         cw = round(header.height * 1200 / 630)
         left = (header.width - cw) // 2
         header.crop((left, 0, left + cw, header.height)).resize((1200, 630), Image.LANCZOS) \
-            .save(os.path.join(ASSETS, f'og-{locale}.png'), optimize=True)
+            .save(os.path.join(ASSETS, f'og-{locale}.jpg'), quality=90, optimize=True, progressive=True, subsampling=0)
+        # A JPEG under 300 KB: WhatsApp leaves out a link's picture when it's heavier (the PNG was 480 KB)
 
         screens = os.path.join(ASSETS, 'screens', locale)
         player = Image.open(os.path.join(TOOL, 'captures', locale, 'max', 'player.png')).convert('RGB')
