@@ -62,8 +62,11 @@ def main():
     os.makedirs(ASSETS, exist_ok=True)
 
     icon = Image.open(os.path.join(HERE, 'site', 'icon-1024.png')).convert('RGBA')
-    for side, name in [(64, 'icon-64.png'), (256, 'icon-256.png'), (512, 'icon-512.png'), (32, 'favicon-32.png')]:
+    for side, name in [(64, 'icon-64.png'), (192, 'icon-192.png'), (256, 'icon-256.png'), (512, 'icon-512.png'), (32, 'favicon-32.png')]:
         icon.resize((side, side), Image.LANCZOS).save(os.path.join(ASSETS, name), optimize=True)
+    # Google Search shows a site's icon from a multiple of 48 px (icon-192); /favicon.ico is what browsers and crawlers
+    # ask for by default
+    icon.save(os.path.join(SITE, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
     # Home Screen bookmarks: square and opaque (iOS rounds its corners)
     touch = Image.new('RGBA', icon.size, NIGHT + (255,))
     touch.alpha_composite(icon)

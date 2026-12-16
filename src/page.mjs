@@ -147,6 +147,8 @@ export function page(s, ctx) {
       shot('hero', `assets/screens/${s.locale}/player-${ctx.screens.player.widths.at(-1)}.webp`),
       ...['library', 'studio', 'hidden', 'privacy'].map((id) => shot(id, `assets/web/${s.locale}/${id}-${ctx.images[id].widths.at(-1)}.webp`)),
     ],
+    // Free to download (the subscription is in the app): Google reads a software app's price from its offer
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: { '@type': 'Organization', name: 'Believe PR', url: 'https://armandojimenez.dev/' },
     author: { '@type': 'Person', name: 'Armando Jimenez', url: 'https://armandojimenez.dev/' },
     // The stores Inscrybe is in: their pages are its download links
@@ -154,6 +156,15 @@ export function page(s, ctx) {
       const stores = [ctx.live && ctx.appStoreUrl, ctx.playLive && ctx.playUrl].filter(Boolean);
       return stores.length ? { downloadUrl: stores, installUrl: stores, sameAs: stores } : {};
     })(),
+  };
+  // The site's own name in Google's results ("Inscrybe", not the domain): a WebSite on the home page
+  const site = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Inscrybe',
+    alternateName: ['inscrybe.me', 'Inscrybe: Subliminal Maker'],
+    url: ctx.origin,
+    inLanguage: s.htmlLang,
   };
   const words = s.hero.words.map((w, i) => `<span class="word word--${i + 1}">${esc(w)}</span>`).join('');
 
@@ -187,7 +198,10 @@ export function page(s, ctx) {
   <meta name="twitter:title" content="${esc(s.meta.ogTitle)}">
   <meta name="twitter:description" content="${esc(s.meta.description)}">
   <meta name="twitter:image" content="${ctx.origin}assets/og-${s.locale}.jpg">
+  <meta name="twitter:image:alt" content="${esc(s.meta.ogImageAlt)}">
+  <link rel="icon" href="${ctx.root}favicon.ico" sizes="48x48">
   <link rel="icon" href="${ctx.root}assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="${ctx.root}assets/icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="${ctx.root}assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="${ctx.root}assets/screens/${s.locale}/player-${ctx.screens.player.widths[0]}.webp" imagesrcset="${ctx.screens.player.widths.map((w) => `${ctx.root}assets/screens/${s.locale}/player-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width: 960px) 340px, 64vw" fetchpriority="high">
   <link rel="stylesheet" href="${ctx.root}style.css?v=${ctx.hash.css}">
@@ -205,6 +219,7 @@ export function page(s, ctx) {
     addEventListener('resize', function () { document.querySelectorAll('[data-fit]').forEach(fit); });
   </script>
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
+  <script type="application/ld+json">${JSON.stringify(site)}</script>
   <script src="${ctx.root}behavior.js?v=${ctx.hash.behavior}" defer></script>
   <script src="${ctx.root}light.js?v=${ctx.hash.light}" defer></script>
   <script>window.LANDING_STRINGS = ${JSON.stringify({ copied: s.support.copied })};</script>
